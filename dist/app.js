@@ -105,7 +105,7 @@ function scheduleItem(s) {
     const [title, ...styles] = s.title.split(' · ');
     return `<article class="schedule-summary party-summary">
       <button type="button" class="party-poster" data-poster="programma" aria-label="Ingrandisci la locandina riepilogativa"><img src="${posterAssets.programma}" alt="Locandina con il programma completo del Park Latino Bootcamp" width="1024" height="1536" loading="lazy"></button>
-      <div class="party-details"><span class="party-time">${esc(s.time)}</span><h3>${esc(title)}</h3><p>${esc(styles.join(' · '))}</p><p class="party-dj">${esc(s.teacher)}</p></div>
+      <div class="party-details"><span class="party-time">${esc(s.time)}</span><h3>${esc(title)}</h3><p>${esc(styles.join(' · '))}</p><p class="party-dj">${esc(s.teacher === 'DJ Markino' ? 'DJ Marchino' : s.teacher)}</p></div>
     </article>`;
   }
   if (!image) {
