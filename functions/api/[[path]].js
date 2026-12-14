@@ -13,7 +13,17 @@ async function schema(db){await db.batch([
  db.prepare("CREATE TABLE IF NOT EXISTS bookings (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, pass_id TEXT NOT NULL, pass_name TEXT NOT NULL, qty INTEGER NOT NULL, unit_cents INTEGER NOT NULL, total_cents INTEGER NOT NULL, workshops TEXT NOT NULL, notes TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'confirmed', paid INTEGER NOT NULL DEFAULT 0, arrived INTEGER NOT NULL DEFAULT 0)"),
  db.prepare('CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL)')]);}
 async function rate(db,key,limit,seconds){const slot=Math.floor(Date.now()/1000/seconds),k=key+':'+slot;await db.prepare('INSERT INTO rate_limits (key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1').bind(k,(slot+1)*seconds).run();const r=await db.prepare('SELECT count FROM rate_limits WHERE key=?').bind(k).first();if(r.count>limit)fail('Troppi tentativi. Riprova tra qualche minuto.',429)}
-async function config(db){const row=await db.prepare('SELECT value, revision FROM settings WHERE id=1').first();if(!row)return null;const c=JSON.parse(row.value);if(c.pricingModel!=='entry-pizza-v1'){const stageIds=c.stages.filter(s=>s.type==='WORKSHOP').map(s=>s.id);c.passes=defaults.passes.map(p=>({...p,stages:stageIds}));c.pricingModel='entry-pizza-v1';await db.prepare('UPDATE settings SET value=?,revision=revision+1 WHERE id=1 AND revision=?').bind(JSON.stringify(c),row.revision).run();return config(db)}return {config:c,revision:row.revision}}
+async function config(db) {
+  const row = await db.prepare('SELECT value, revision FROM settings WHERE id=1').first();
+  if (!row) return null;
+  const current = JSON.parse(row.value);
+  if (current.eventDate === defaults.eventDate) return {config: current, revision: row.revision};
+
+  const next = {...current, ...defaults, open: current.open};
+  await db.prepare('UPDATE settings SET value=?,revision=revision+1 WHERE id=1 AND revision=?')
+    .bind(JSON.stringify(next), row.revision).run();
+  return config(db);
+}
 function validate(c){if(!c||typeof c.open!=='boolean'||!Array.isArray(c.stages)||c.stages.length>30||!Array.isArray(c.passes)||c.passes.length<1||c.passes.length>10)fail('Configurazione non valida');const str=(s,n=200)=>typeof s==='string'&&s.length>0&&s.length<=n;const ids=new Set();for(const s of c.stages){if(!str(s.id,50)||!str(s.title)||!str(s.time,80)||!str(s.teacher)||!str(s.type,40)||ids.has(s.id))fail('Controlla gli stage');ids.add(s.id)}const ps=new Set();for(const p of c.passes){if(!str(p.id,50)||!str(p.name,80)||typeof p.desc!=='string'||p.desc.length>500||!Number.isFinite(p.price)||p.price<0||p.price>1000||Math.abs(p.price*100-Math.round(p.price*100))>.00001||!Array.isArray(p.items)||p.items.length>15||p.items.some(i=>!str(i))||!Array.isArray(p.stages)||p.stages.some(id=>!ids.has(id))||ps.has(p.id))fail('Controlla i pacchetti');ps.add(p.id)}return c}
 export async function onRequest({request:req,env}){try{
  const path=new URL(req.url).pathname.replace(/\/$/,'');const method=req.method;
@@ -38,5 +48,6 @@ export async function onRequest({request:req,env}){try{
  if(path==='/api/admin/bookings'&&method==='PATCH'){const b=await body(req);if(typeof b.id!=='string'||!['confirmed','cancelled','deleted'].includes(b.status)||typeof b.paid!=='boolean'||typeof b.arrived!=='boolean')fail('Dati non validi');const r=await env.DB.prepare('UPDATE bookings SET status=?,paid=?,arrived=? WHERE id=?').bind(b.status,+b.paid,+b.arrived,b.id).run();if(!r.meta.changes)fail('Prenotazione non trovata',404);return json({ok:true})}
  return json({error:'Pagina non trovata'},404);
  }catch(e){return json({error:e.status?e.message:'Servizio temporaneamente non disponibile. Riprova più tardi.'},e.status||503)}}
+
 
 
