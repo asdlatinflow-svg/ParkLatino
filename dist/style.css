@@ -138,3 +138,23 @@ main .section-head{margin-bottom:16px}
  main>.section{padding-block:20px}
  .card-info{padding:8px 10px}
 }
+
+.event-date{font-weight:700;color:#ffe1a0;margin:0 0 4px}
+.event-venue{margin:0;color:#e5dfd4}
+.schedule-summary{align-items:center;padding:18px 22px;gap:12px 24px;background:#100e0b;border:1px solid #a87c36;border-radius:10px}
+.schedule-summary h3,.schedule-summary p{margin:0}
+.schedule-summary h3{font-size:clamp(24px,3vw,34px)}
+.schedule-summary p{margin-top:3px;color:#e5dfd4}
+.program-action{margin-top:16px}
+#prenota{display:block}
+#prenota h2{margin-bottom:16px}
+#pass{scroll-margin-top:16px}
+#passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#form .formula{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px;padding:14px;margin:0;background:#2c2317;color:#fff4db;border:1px solid #aa864d;border-radius:8px;cursor:pointer}
+#form .formula strong{font:700 clamp(28px,4vw,40px)/1 'Barlow Condensed',sans-serif;grid-column:1;grid-row:1}
+#form .formula span{grid-column:1/-1;font-size:1rem}
+#form .formula input{grid-column:2;grid-row:1;align-self:center;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#e4ae52}
+#form .formula:has(input:checked){box-shadow:inset 0 0 0 2px #ffd983;border-color:#ffd983}
+#form .formula:focus-within{outline:2px solid white;outline-offset:3px}
+.booking-terms{font-size:.9rem;margin:10px 0}
+#bookingNotice{margin:8px 0 16px}
