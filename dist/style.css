@@ -116,7 +116,7 @@ main>.section{padding-block:26px}
 main .section-head{margin-bottom:16px}
 .ticker-wrap{padding-block:14px}
 #schedule{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.schedule-card>.poster-open{height:auto;aspect-ratio:9/16}
+.schedule-card>.poster-open{height:auto;aspect-ratio:2/3}
 .schedule-card .poster-hint{display:none}
 .card-info{padding:10px 12px}
 .card-info h3{font-size:22px;margin:4px 0}
