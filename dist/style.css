@@ -115,8 +115,8 @@ main>.section{padding-block:26px}
 .section h2{font-size:clamp(32px,4vw,46px)}
 main .section-head{margin-bottom:16px}
 .ticker-wrap{padding-block:14px}
-#schedule{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.schedule-card>.poster-open{height:150px;aspect-ratio:auto}
+#schedule{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.schedule-card>.poster-open{height:auto;aspect-ratio:9/16}
 .schedule-card .poster-hint{display:none}
 .card-info{padding:10px 12px}
 .card-info h3{font-size:22px;margin:4px 0}
@@ -133,7 +133,6 @@ main .section-head{margin-bottom:16px}
  body:has(.hero) header{height:62px}
  header .logo img{width:46px;height:46px}
  #schedule{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .schedule-card>.poster-open{height:116px}
  .hero-poster{width:min(100%,245px)}
  .hero-kicker,.hero-chips,.hero-prices,.actions{margin-block:12px}
  main>.section{padding-block:20px}
