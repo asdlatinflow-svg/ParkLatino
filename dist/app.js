@@ -101,8 +101,15 @@ posterDialog.addEventListener('click',e=>{if(e.target===posterDialog)closePoster
 posterDialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');posterTrigger?.focus()});
 function scheduleItem(s) {
   const image = posterAssets[s.id];
+  if (s.id === 'party') {
+    const [title, ...styles] = s.title.split(' · ');
+    return `<article class="schedule-summary party-summary">
+      <button type="button" class="party-poster" data-poster="programma" aria-label="Ingrandisci la locandina riepilogativa"><img src="${posterAssets.programma}" alt="Locandina con il programma completo del Park Latino Bootcamp" width="1024" height="1536" loading="lazy"></button>
+      <div class="party-details"><span class="party-time">${esc(s.time)}</span><h3>${esc(title)}</h3><p>${esc(styles.join(' · '))}</p><p class="party-dj">${esc(s.teacher)}</p></div>
+    </article>`;
+  }
   if (!image) {
-    return `<article class="schedule-summary"><span class="time">${esc(s.time)}</span><div><h3>${esc(s.id === 'party' ? s.title.split(' · ')[0] : s.title)}</h3><p>${esc(s.id === 'party' ? [s.title.split(' · ').slice(1).join(' · '), s.teacher].filter(Boolean).join(' · ') : s.teacher)}</p></div></article>`;
+    return `<article class="schedule-summary"><span class="time">${esc(s.time)}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.teacher)}</p></div></article>`;
   }
   return `<article class="schedule-card"><button type="button" class="poster-open" data-poster="${esc(s.id)}" aria-label="Apri locandina: ${esc(s.title)}"><img src="${image}" alt="Locandina ${esc(s.title)} · ${esc(s.teacher)}" width="1024" height="1536" loading="lazy"></button><div class="card-info"><span class="time">${esc(s.time)}</span><h3>${esc(s.title)}</h3><p>${esc(s.teacher)}</p></div></article>`;
 }
