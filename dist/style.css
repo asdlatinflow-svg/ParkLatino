@@ -165,3 +165,14 @@ main .section-head{margin-bottom:16px}
  .event-wordmark img{animation:wordmark-gold 3.8s ease-in-out infinite alternate}
  @keyframes wordmark-gold{from{filter:drop-shadow(0 0 3px #f4a32745)}to{filter:drop-shadow(0 0 12px #ffc65699)}}
 }
+
+body:has(.hero) .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding-top:12px}
+.hero-copy{width:min(100%,520px)}
+.hero .event-wordmark{margin-inline:auto}
+.hero .actions,.program-action{display:flex;justify-content:center}
+.event-venue a{display:inline-block;padding:6px;color:#ffe1a0;text-decoration:underline;text-underline-offset:.2em}
+body:has(.hero) .section,body:has(.hero) footer{text-align:center}
+body:has(.hero) .section-head,.schedule-summary,body:has(.hero) footer,.latinfun-stores{justify-content:center}
+#form{max-width:760px;margin-inline:auto;text-align:start}
+#form button[type=submit]{display:block;margin-inline:auto}
+.latinfun.section{justify-content:center}
