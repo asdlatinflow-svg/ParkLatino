@@ -176,3 +176,28 @@ body:has(.hero) .section-head,.schedule-summary,body:has(.hero) footer,.latinfun
 #form{max-width:760px;margin-inline:auto;text-align:start}
 #form button[type=submit]{display:block;margin-inline:auto}
 .latinfun.section{justify-content:center}
+
+body:has(.hero) .hero{position:relative;display:block;width:100%;max-width:none;padding:8px 0 0}
+.hero-copy{width:100%}
+.hero .event-wordmark{width:100%;max-width:960px;margin:0 auto}
+.hero .event-date,.hero .event-venue{padding-inline:12px}
+#copyLink{position:absolute;z-index:2;top:8px;right:max(10px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ad8444;border-radius:50%;background:#15110cea;color:#ffdd97;cursor:pointer}
+.hero .hero-prices,.hero .actions{width:calc(100% - 40px);max-width:964px;margin-inline:auto}
+.hero .hero-prices{display:grid;grid-template-columns:1fr;gap:2px;text-align:left;margin-block:6px;padding-top:6px}
+.hero-prices>div{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:8px}
+.hero-prices strong{font-size:30px}
+.hero-prices span{font-size:1rem}
+.hero .actions,.program-action{justify-content:flex-start;margin-block:8px}
+body:has(.hero) .button{padding:10px 16px}
+main>#programma{padding-top:10px}
+#programma .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#programma .section-head h2{margin:0}
+.poster-link{border:0;background:transparent;color:#ffe1a0;text-decoration:underline;padding:10px 0}
+#shareDialog{width:min(340px,calc(100% - 32px));padding:20px;border:1px solid #bd9556;border-radius:12px;background:#1a1610;color:#fff4db}
+#shareDialog::backdrop{background:#080604ab}
+#shareDialog h2{font-size:30px;margin:0}
+#shareDialog p{margin:8px 0 14px}
+.share-actions{display:flex;gap:8px;justify-content:flex-end}
+.share-actions button{min-height:44px;padding:8px 14px;border:1px solid #ad8444;border-radius:6px;background:#30261b;color:white}
+#shareDialog [hidden]{display:none}
+

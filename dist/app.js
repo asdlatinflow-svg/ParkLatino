@@ -145,3 +145,41 @@ $('#form').onsubmit=async e=>{e.preventDefault();const button=e.target.querySele
 async function load(){render();$('#form').querySelector('button[type=submit]').disabled=true;try{const res=await fetch('/api/config',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();cfg=data.config;revision=data.revision;ready=data.ready;render();$('#bookingNotice').textContent=ready?(cfg.open?'Prenotazioni aperte · Pagamento in loco':'Le prenotazioni sono momentaneamente chiuse.'):'Le prenotazioni saranno disponibili a breve.';$('#form').querySelector('button[type=submit]').disabled=!ready||!cfg.open}catch{$('#bookingNotice').textContent='Prenotazioni temporaneamente non disponibili. Riprova più tardi.'}}
 load();
 
+
+const shareUrl = 'https://parklatino.pages.dev/';
+const shareDialog = $('#shareDialog');
+$('#copyLink').addEventListener('click', async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    copied = true;
+  } catch {
+    // When clipboard access is blocked, the dialog exposes a selectable link.
+  }
+  $('#shareTitle').textContent = copied ? 'Link copiato!' : 'Copia il link';
+  $('#shareMessage').textContent = copied
+    ? 'Invialo ai tuoi amici per invitarli al Park Latino.'
+    : 'Seleziona e copia il link, poi invialo ai tuoi amici.';
+  $('#manualLink').hidden = copied;
+  $('#manualLink').value = shareUrl;
+  $('#sendLink').hidden = typeof navigator.share !== 'function';
+  shareDialog.showModal();
+  if (!copied) {
+    $('#manualLink').focus();
+    $('#manualLink').select();
+  }
+});
+$('#sendLink').addEventListener('click', async () => {
+  try {
+    await navigator.share({title: 'Park Latino Bootcamp', url: shareUrl});
+    shareDialog.close();
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      $('#shareMessage').textContent = 'Copia il link e invialo dalla tua app preferita.';
+      $('#manualLink').hidden = false;
+      $('#manualLink').focus();
+      $('#manualLink').select();
+    }
+  }
+});
+$('#closeShare').addEventListener('click', () => shareDialog.close());
