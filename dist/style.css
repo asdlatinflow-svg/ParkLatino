@@ -158,3 +158,10 @@ main .section-head{margin-bottom:16px}
 #form .formula:focus-within{outline:2px solid white;outline-offset:3px}
 .booking-terms{font-size:.9rem;margin:10px 0}
 #bookingNotice{margin:8px 0 16px}
+
+.hero .event-wordmark{width:min(100%,420px);margin:0 0 6px;line-height:0;animation:none}
+.event-wordmark img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 5px #ffb82c66)}
+@media(prefers-reduced-motion:no-preference){
+ .event-wordmark img{animation:wordmark-gold 3.8s ease-in-out infinite alternate}
+ @keyframes wordmark-gold{from{filter:drop-shadow(0 0 3px #f4a32745)}to{filter:drop-shadow(0 0 12px #ffc65699)}}
+}
