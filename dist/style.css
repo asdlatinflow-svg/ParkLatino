@@ -216,3 +216,4 @@ main>#programma{padding-top:10px}
 .party-details .party-dj{margin-top:8px;font-weight:700;color:#ffda8b}
 
 @supports not (grid-template-columns:subgrid){.schedule-summary.party-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#programma .section-head{justify-content:center;text-align:center}
